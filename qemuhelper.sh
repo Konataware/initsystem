@@ -87,7 +87,7 @@ echo -e "${GREEN}Type 'exit' to shut down${NC}\n"
 qemu-system-x86_64 \
     -kernel "$KERNEL" \
     -initrd /tmp/tinyinit-initramfs.cpio.gz \
-    -append "init=/init console=ttyS0" \
+    -append "init=/init console=ttyS0 ignore_loglevel loglevel=8" \
     -nographic \
     -no-reboot \
     -m 256M \
