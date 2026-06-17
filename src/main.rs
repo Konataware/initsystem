@@ -310,8 +310,8 @@ fn main() {
             let args = &[shell.as_c_str(), arg1.as_c_str(), arg2.as_c_str()];
 
             // execvp replaces the current process image with the new program (/busybox).
-            // after this, the child process is no longer rustinit - it's the shell.
-            // if execvp fails, it returns an error, and we panic.
+            // after this, the child process is no longer rustinit, it's the shell.
+            // if execvp fails, it returns an error, and we panic: once in the program and twice in the real world.
             execvp(&shell, args).expect("execvp failed");
         }
 
